@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+<h2>File Cleaned Successfully ✅</h2>
+
+<p>Applied options: {{ options|join(', ') }}</p>
+
+<h3>Download Options:</h3>
+<a class="download-btn" href="/download?file={{ file_path }}&format=csv">Download as CSV</a>
+<a class="download-btn" href="/download?file={{ file_path }}&format=excel">Download as Excel</a>
+<a class="download-btn" href="/download?file={{ file_path }}&format=json">Download as JSON</a>
+
+<br><br>
+<a href="/">Go Back</a>
+
+</div>
+</body>
+</html>

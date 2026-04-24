@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Upload History</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Original File</th>
+            <th>Cleaned File</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for upload in uploads %}
+        <tr>
+            <td>{{ upload.id }}</td>
+            <td>{{ upload.filename }}</td>
+            <td>{{ upload.cleaned_filename }}</td>
+            <td>{{ upload.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">Back</a>
+</div>
+</body>
+</html>

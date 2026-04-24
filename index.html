@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Data Cleaning App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Upload Dataset</h2>
+
+        <div class="steps">
+            <h3>Step-by-step process</h3>
+            <ol>
+                <li>Choose a CSV or Excel file to upload.</li>
+                <li>Preview the dataset structure and missing values.</li>
+                <li>Select cleaning options for duplicates, missing values, text, and outliers.</li>
+                <li>Upload the file to clean it.</li>
+                <li>Download the cleaned dataset in your preferred format.</li>
+            </ol>
+        </div>
+
+        <form class="upload-form" action="/preview" method="post" enctype="multipart/form-data" target="_blank">
+            <input type="file" name="file" required>
+            <button type="submit">Preview Data</button>
+        </form>
+
+        <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+            <input type="file" name="file" required>
+            <br><br>
+            <h3>Cleaning Options:</h3>
+            <label><input type="checkbox" name="remove_duplicates" checked> Remove Duplicates</label><br>
+            <label>Handle Missing Values:
+                <select name="handle_missing">
+                    <option value="fill_na">Fill with 'Not Available'</option>
+                    <option value="drop">Drop Rows</option>
+                    <option value="fill_mean">Fill Numeric with Mean</option>
+                    <option value="fill_median">Fill Numeric with Median</option>
+                </select>
+            </label><br>
+            <label><input type="checkbox" name="clean_column_names" checked> Clean Column Names</label><br>
+            <label><input type="checkbox" name="clean_text" checked> Clean Text Data</label><br>
+            <label><input type="checkbox" name="remove_empty_rows" checked> Remove Empty Rows</label><br>
+            <label><input type="checkbox" name="outlier_removal"> Remove Outliers (IQR)</label><br>
+            <br>
+            <button type="submit">Upload & Clean</button>
+        </form>
+
+        <div id="progress" style="display:none;">
+            <progress value="0" max="100"></progress>
+        </div>
+
+        <a href="/history">View History</a>
+
+    </div>
+
+    <script>
+        const socket = io();
+        socket.on('progress', (data) => {
+            document.getElementById('progress').style.display = 'block';
+            document.querySelector('progress').value = data.progress;
+        });
+    </script>
+</body>
+
+</html>

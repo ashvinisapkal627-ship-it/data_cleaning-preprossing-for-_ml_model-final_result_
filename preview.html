@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Data Preview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container preview-page">
+        <h2>Data Preview: {{ filename }}</h2>
+        <p class="preview-meta">Shape: {{ stats.shape[0] }} rows, {{ stats.shape[1] }} columns</p>
+        <div class="preview-summary">
+            <div class="preview-card">
+                <h3>Columns and Types</h3>
+                <ul>
+                    {% for col, dtype in stats.dtypes.items() %}
+                    <li><strong>{{ col }}</strong>: {{ dtype }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="preview-card">
+                <h3>Missing Values</h3>
+                <ul>
+                    {% for col, count in stats.missing.items() %}
+                    <li><strong>{{ col }}</strong>: {{ count }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="table-container">
+            <h3>Sample Data</h3>
+            <table>
+                <tr>
+                    {% for col in stats.columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+                {% for row in stats.sample %}
+                <tr>
+                    {% for cell in row.values() %}
+                    <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <div class="chart-container">
+            <h3>Data Distribution</h3>
+            <div class="plot-wrapper">{{ plot_html|safe }}</div>
+        </div>
+        <div class="preview-actions"><a class="download-btn" href="/">Back</a></div>
+    </div>
+</body>
+
+</html>
